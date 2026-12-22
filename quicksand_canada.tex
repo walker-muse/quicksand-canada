@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,amsmath,hyperref,float}
+\input{macros.tex}
+\title{The Probability of Encountering Quicksand in Canada}
+\author{Walker}
+\date{AI written desk study, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We estimate how likely a person in Canada is to encounter quicksand in a year. Encounter means stepping into saturated loose sand or silt that liquefies underfoot and sinks above the ankle, requiring effort or help to exit. Ordinary mud, muskeg, grain entrapment and industrial tailings are excluded. No national count of such encounters was found, so we build an exposure chain from population, outdoor days, share of outdoor time in susceptible terrain, and encounter rate per susceptible day. Each input is labelled data or assumed. In the central model Canada sees about \AnnualEvents{} encounters per year, 90 percent interval \AnnualLo{} to \AnnualHi{}. A given person has about a 1 in \OneInYear{} chance per year and about 1 in \OneInLifetime{} over eighty years. The interval spans more than two orders of magnitude because the encounter rate is assumed, not measured. Physics is firmer than epidemiology. Quicksand density near 1.68 times water makes complete sinking of a human body impossible in the classic material. Danger comes from trapping, tide, cold and exhaustion, not swallowing.
+\end{abstract}
+
+\section{Introduction}
+Quicksand is saturated loose granular material that loses strength when agitated or when upward water flow suspends grains. It forms where fine sand or silt, water and sometimes clay meet, including tidal flats, riverbanks, lake shores, springs and estuaries. Canada has the ingredients in quantity, notably Bay of Fundy tidal flats with range near 16 m, northern estuaries, prairie river sandbars and coastal silt. Canada also has winter, which removes much of the exposure for part of the year.
+
+The question has two scales. Nationwide encounters per year can be nonzero while personal risk stays negligible. Both are reported.
+
+\section{Evidence}
+Population is data. Statistics Canada estimated 41,859,936 people on 1 October 2026. Tidal range is data, with Fundy near 16 m. Material physics is data. Natural quicksand studied by Khaldoun and colleagues contained about 40 percent sand by volume with clay and salt stabilising loose packing. Disturbance breaks the clay network, viscosity collapses, and the mixture liquefies. At sand fraction 0.41 and quartz density 2.65, mixture density is $1+1.65\times0.41=1.68$ times water. A person near density 1.03 floats with roughly sixty percent of volume submerged in that mixture, before accounting for body shape and trapped limbs. Complete submersion by buoyancy alone does not occur.
+
+No Canadian registry of quicksand encounters, rescues or deaths was found in search. Absence of a registry is not evidence of zero events. It means the encounter rate must be assumed and labelled as such.
+
+\section{Method}
+Annual encounters $E$ are modelled as
+\[
+E = P \times D \times f \times r \times s,
+\]
+where $P$ is population, $D$ outdoor days per person per year, $f$ share of outdoor days in susceptible terrain, $r$ encounter probability per susceptible day, and $s$ season factor for ice and snow cover. Personal yearly probability is $E/P$ for small rates. Eighty year probability is $1-e^{-80E/P}$.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+Input & Median and 90 percent interval & Basis\\
+\midrule
+Population & 41,859,936 & Data\\
+Outdoor days & 70, interval 25 to 160 & Assumed\\
+Susceptible terrain share & 0.001, interval 0.0002 to 0.005 & Assumed\\
+Encounter per susceptible day & $10^{-5}$, interval $10^{-6}$ to $10^{-4}$ & Assumed\\
+Season factor & 0.85, interval 0.6 to 1.0 & Assumed\\
+Quicksand density & 1.68 times water & Calculated from data\\
+\bottomrule
+\end{tabularx}
+\caption{Model inputs by evidence basis.}
+\end{table}
+
+Monte Carlo simulation used 400,000 draws, seed 20261222, lognormal inputs matched to stated medians and intervals.
+
+\section{Results}
+Central estimate is \AnnualEvents{} encounters per year in Canada, 90 percent interval \AnnualLo{} to \AnnualHi{}. Personal chance is about 1 in \OneInYear{} per year. Eighty year chance is about 1 in \OneInLifetime{}.
+
+Interpretation matters more than digits. A country of 41.9 million people with extensive tidal flats plausibly produces a handful to a few dozen ankle deep trapping events in a year, most self rescued and unrecorded. A given resident who does not walk tidal flats or sandbars has risk far below the national average. A guide, clam digger, river worker or habitual Fundy flat walker carries risk concentrated by exposure, not shared evenly.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_variance.pdf}
+\caption{Variance shares for log annual encounters. Assumed encounter rate dominates.}
+\end{figure}
+
+\section{What could be wrong}
+Encounter rate per susceptible day dominates variance, followed by susceptible terrain share. Better population data would not help. A rescue service log coding mudflat and sandbar entrapment would.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_stress.pdf}
+\caption{Stress tests. Generous assumptions raise national encounters without making personal risk large.}
+\end{figure}
+
+Stress tests move single assumptions to generous values. Encounter rate ten times higher gives roughly 250 events per year. Susceptible share five times higher gives roughly 125. All generous assumptions together give roughly 2,500 events per year, still about 1 in 17,000 per person per year. No tested case makes encounter likely for an ordinary resident. Every tested case leaves nationwide encounters plausible.
+
+Definition is the largest hidden lever. Counting any soft saturated sand that takes a boot above the ankle raises events sharply. Counting only entrapment requiring rescue lowers events sharply. Counting only deaths lowers events to near zero in available records, with tide and cold as mechanisms where deaths occur in comparable tidal flat settings abroad.
+
+\section{Where and when}
+Risk concentrates where fine saturated sediment and foot traffic overlap. Bay of Fundy mudflats at low tide, estuary edges, river sandbars after high water, lake shore springs, and silt below dams or tailings margins excluded here by definition. Summer and autumn raise exposure. Winter ice suppresses both access and liquefaction, while spring melt raises pore water pressure in banks and bars.
+
+Escape physics follows from density and shear thinning. Slow leg movement, spreading weight supine, and avoiding panicked vertical pulling reduce liquefaction and extraction force. Rising tide changes a nuisance into a lethal trap, so tidal flat timing dominates safety advice.
+
+\section{Limitations}
+No measured Canadian encounter rate was found. Outdoor days, susceptible share, encounter rate and season factor are assumed. National average hides extreme concentration by occupation and recreation. Quicksand like silt and clay may differ from classic sand clay salt material. Buoyancy calculation assumes homogeneous mixture and does not model suction, limb trapping or hypothermia. Search absence of deaths is not a verified zero.
+
+\section{Conclusion}
+Encountering quicksand in Canada is nationally plausible and personally negligible. Central model gives about \AnnualEvents{} encounters per year, about 1 in \OneInYear{} per person per year, with uncertainty spanning orders of magnitude. The movie version, swallowed whole, is ruled out by density. The real version, stuck above the ankle while tide or cold closes in, is rare, local and preventable by terrain choice.
+
+\section*{Appendix: reproducing the results}
+The folder holds model, figures, results, claims file and build script. \texttt{build.sh} runs the model and compiles the PDF. \texttt{claims.csv} lists each sourced claim, value, basis and how it was read. Seed is fixed at 20261222.
+
+\section*{References}
+Statistics Canada, population estimates third quarter 2026, released 16 December 2026.
+
+Khaldoun, Eiser, Wegdam and Bonn, Liquefaction of quicksand under stress, Nature, 2005.
+
+Khaldoun, Wegdam, Eiser and Bonn, Quicksand, Europhysics News, 2006.
+
+Fisheries and Oceans Canada tidal range summaries for Bay of Fundy, through secondary summaries.
+
+\end{document}

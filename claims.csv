@@ -1,0 +1,10 @@
+claim,value,basis,source_or_reason,how_read
+Canada population,41859936 on 2026-10-01,Data,Statistics Canada quarterly estimate,Search result summary
+Bay of Fundy tidal range,about 16 m,Data,Fisheries and Oceans Canada via secondary summary,Search result summary
+Quicksand sand fraction,about 0.40 by volume,Data,Khaldoun et al Nature 2005 and Europhysics News 2006,Search result summary
+Quicksand density,about 1.68 times water at sand fraction 0.41,Calculated,Quartz density 2.65,Derived in text
+Human density,about 1.03 with lungs half full,Data,Secondary physics summary,Search result summary
+Outdoor days per person,70 median,Assumed,Judgement range 25 to 160 90 percent interval,Model parameter
+Susceptible terrain share,0.001 median,Assumed,Judgement range 0.0002 to 0.005,Model parameter
+Encounter per susceptible day,0.00001 median,Assumed,Judgement range 0.000001 to 0.0001,Model parameter
+Season factor,0.85 median,Assumed,Winter ice and snow cover judgement,Model parameter
